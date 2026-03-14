@@ -6,7 +6,8 @@ import Navbar from './Navbar';
 export default function Layout() {
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [darkMode, setDarkMode] = useState(() => {
-    return localStorage.getItem('darkMode') === 'true';
+    const saved = localStorage.getItem('darkMode');
+    return saved !== null ? saved === 'true' : true;
   });
 
   useEffect(() => {
